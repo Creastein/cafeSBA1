@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-body bg-brand-white text-brand-text antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading font-semibold leading-tight;
+  }
+}
+
+@layer components {
+  /* Utility for container because Tailwind's default container behavior varies */
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Button Components matching Role Prompt "Premium" vibe */
+  .btn {
+    @apply inline-flex items-center justify-center px-6 py-3 rounded-full font-medium transition-all duration-300 ease-out;
+  }
+  
+  .btn-primary {
+    @apply bg-brand-text text-brand-white hover:bg-gray-800 hover:-translate-y-1 shadow-lg hover:shadow-xl;
+  }
+  
+  .btn-secondary {
+    @apply bg-brand-pink text-brand-text hover:bg-pink-300 hover:-translate-y-1 shadow-soft;
+  }
+}
+
+/* Custom Utilities that might not map 1:1 to Tailwind or GSAP helpers */
+.text-stroke {
+    -webkit-text-stroke: 1px var(--color-text);
+    color: transparent;
+}
